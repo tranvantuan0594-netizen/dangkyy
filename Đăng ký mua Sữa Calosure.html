@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đăng ký mua Sữa Calosure</title>
+<style>
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --text: #1d2433;
+    --muted: #6b7388;
+    --border: #dfe4ee;
+    --accent: #2563eb;
+    --accent-text: #ffffff;
+    --danger: #c2410c;
+    --success: #15803d;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1420;
+      --surface: #171e2e;
+      --text: #e8ecf5;
+      --muted: #9aa3b8;
+      --border: #2a3347;
+      --accent: #5b8def;
+      --accent-text: #0b1020;
+      --danger: #fb923c;
+      --success: #4ade80;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1420;
+    --surface: #171e2e;
+    --text: #e8ecf5;
+    --muted: #9aa3b8;
+    --border: #2a3347;
+    --accent: #5b8def;
+    --accent-text: #0b1020;
+    --danger: #fb923c;
+    --success: #4ade80;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: 0.95rem; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .card h2 { font-size: 1.05rem; margin: 0 0 14px; }
+  label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+  input {
+    width: 100%;
+    font: inherit;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--accent-text);
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.6; cursor: default; }
+  button.secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    width: auto;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+  }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .msg { min-height: 1.4em; margin: 12px 0 0; font-size: 0.9rem; }
+  .msg.error { color: var(--danger); }
+  .msg.ok { color: var(--success); }
+  .stats { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+  td.num { width: 48px; color: var(--muted); }
+  .empty { color: var(--muted); text-align: center; padding: 16px 0; }
+  .notice {
+    background: var(--surface);
+    border: 1px dashed var(--danger);
+    color: var(--danger);
+    border-radius: 12px;
+    padding: 14px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Đăng ký mua Sữa Calosure</h1>
+  <p class="sub">Dành cho nhân viên nội bộ. Vui lòng nhập đúng họ tên và mã nhân viên.</p>
+
+  <div id="notice" class="notice">
+    Chức năng lưu đăng ký hiện chưa khả dụng. Vui lòng mở lại trang hoặc liên hệ người phụ trách.
+  </div>
+
+  <div class="card">
+    <h2>Thông tin đăng ký</h2>
+    <form id="form" autocomplete="off" novalidate>
+      <label for="ten">Tên nhân viên</label>
+      <input id="ten" name="ten" type="text" placeholder="Ví dụ: Nguyễn Văn A" maxlength="80" required>
+
+      <label for="maNV">Mã NV</label>
+      <input id="maNV" name="maNV" type="text" placeholder="Ví dụ: NV001" maxlength="20" required>
+
+      <button id="submit" type="submit">Đăng ký</button>
+      <p id="msg" class="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Danh sách đã đăng ký</h2>
+    <div class="toolbar">
+      <div id="stats" class="stats"></div>
+      <button id="exportBtn" class="secondary" type="button" hidden>Xuất CSV</button>
+    </div>
+    <p id="exportMsg" class="msg" role="status" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>STT</th><th>Tên nhân viên</th><th>Mã NV</th><th>Thời gian</th></tr>
+        </thead>
+        <tbody id="list"></tbody>
+      </table>
+    </div>
+    <div id="empty" class="empty" hidden>Chưa có ai đăng ký.</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var COLLECTION = "registrations";
+  var db = null;
+  var items = [];
+
+  var form = document.getElementById("form");
+  var tenInput = document.getElementById("ten");
+  var maInput = document.getElementById("maNV");
+  var submitBtn = document.getElementById("submit");
+  var msg = document.getElementById("msg");
+  var listEl = document.getElementById("list");
+  var emptyEl = document.getElementById("empty");
+  var statsEl = document.getElementById("stats");
+  var noticeEl = document.getElementById("notice");
+
+  function setMsg(text, type) {
+    msg.textContent = text;
+    msg.className = "msg" + (type ? " " + type : "");
+  }
+
+  function normalizeCode(code) {
+    return code.trim().toUpperCase();
+  }
+
+  function formatTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
+    return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear() +
+      " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+  }
+
+  function render() {
+    listEl.textContent = "";
+    var sorted = items.slice().sort(function (a, b) {
+      return String(a.thoiGian).localeCompare(String(b.thoiGian));
+    });
+    sorted.forEach(function (it, i) {
+      var tr = document.createElement("tr");
+      var cells = [
+        String(i + 1),
+        it.ten || "",
+        it.maNV || "",
+        formatTime(it.thoiGian)
+      ];
+      cells.forEach(function (text, idx) {
+        var td = document.createElement("td");
+        if (idx === 0) td.className = "num";
+        td.textContent = text;
+        tr.appendChild(td);
+      });
+      listEl.appendChild(tr);
+    });
+    emptyEl.hidden = sorted.length > 0;
+    statsEl.textContent = "Tổng số đã đăng ký: " + sorted.length;
+  }
+
+  function hasDuplicate(code) {
+    return items.some(function (it) {
+      return normalizeCode(String(it.maNV || "")) === code;
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!db) {
+      setMsg("Chưa thể gửi đăng ký lúc này.", "error");
+      return;
+    }
+
+    var ten = tenInput.value.trim();
+    var maNV = normalizeCode(maInput.value);
+
+    if (ten.length < 2) {
+      setMsg("Vui lòng nhập tên nhân viên.", "error");
+      tenInput.focus();
+      return;
+    }
+    if (!maNV) {
+      setMsg("Vui lòng nhập mã nhân viên.", "error");
+      maInput.focus();
+      return;
+    }
+    if (hasDuplicate(maNV)) {
+      setMsg("Mã NV " + maNV + " đã đăng ký trước đó.", "error");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    setMsg("Đang gửi...", "");
+
+    db.collection(COLLECTION)
+      .add({ ten: ten, maNV: maNV, thoiGian: new Date().toISOString() })
+      .then(function () {
+        setMsg("Đăng ký thành công!", "ok");
+        form.reset();
+        tenInput.focus();
+      })
+      .catch(function () {
+        setMsg("Gửi không thành công. Vui lòng thử lại.", "error");
+      })
+      .then(function () {
+        submitBtn.disabled = false;
+      });
+  });
+
+  function start(database) {
+    db = database;
+    db.collection(COLLECTION).onSnapshot(function (snap) {
+      items = snap.docs
+        .filter(function (d) { return d.exists; })
+        .map(function (d) {
+          var data = d.data() || {};
+          return { ten: data.ten, maNV: data.maNV, thoiGian: data.thoiGian };
+        });
+      render();
+    }, function () {
+      setMsg("Không tải được danh sách.", "error");
+    });
+  }
+
+  function unavailable() {
+    noticeEl.style.display = "block";
+    submitBtn.disabled = true;
+    render();
+  }
+
+  function csvCell(value) {
+    var s = String(value == null ? "" : value);
+    if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function buildCsv() {
+    var header = ["STT", "Tên nhân viên", "Mã NV", "Thời gian đăng ký"];
+    var rows = items.slice().sort(function (a, b) {
+      return String(a.thoiGian).localeCompare(String(b.thoiGian));
+    }).map(function (it, i) {
+      return [i + 1, it.ten, it.maNV, formatTime(it.thoiGian)];
+    });
+    var lines = [header].concat(rows).map(function (r) {
+      return r.map(csvCell).join(",");
+    });
+    // BOM giúp Excel đọc đúng tiếng Việt
+    return "\uFEFF" + lines.join("\r\n");
+  }
+
+  var exportBtn = document.getElementById("exportBtn");
+  var exportMsg = document.getElementById("exportMsg");
+
+  function setExportMsg(text, type) {
+    exportMsg.textContent = text;
+    exportMsg.className = "msg" + (type ? " " + type : "");
+  }
+
+  function setupExport() {
+    if (!window.claude || typeof window.claude.use !== "function") return;
+    window.claude.use("downloads").then(function (downloads) {
+      if (!downloads) return;
+      exportBtn.hidden = false;
+      exportBtn.addEventListener("click", function () {
+        var stamp = new Date().toISOString().slice(0, 10);
+        exportBtn.disabled = true;
+        setExportMsg("Đang chuẩn bị file...", "");
+        downloads.save({
+          filename: "dang-ky-sua-calosure-" + stamp + ".csv",
+          data: buildCsv()
+        }).then(function (res) {
+          if (res && res.status === "saved") setExportMsg("Đã xuất file CSV.", "ok");
+          else setExportMsg("", "");
+        }).catch(function () {
+          setExportMsg("Không thể xuất file. Vui lòng thử lại.", "error");
+        }).then(function () {
+          exportBtn.disabled = false;
+        });
+      });
+    }).catch(function () {});
+  }
+
+  if (window.claude && typeof window.claude.use === "function") {
+    window.claude.use("db").then(function (database) {
+      if (database) start(database);
+      else unavailable();
+    }).catch(unavailable);
+    setupExport();
+  } else {
+    unavailable();
+  }
+})();
+</script>
+</body>
+</html>
